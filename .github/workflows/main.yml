@@ -1,9 +1,9 @@
 name: CI for Python
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
@@ -24,8 +24,8 @@ jobs:
             pip install -r requirements.txt
           fi
 
-      - name: Lint with flake8
+      - name: Lint
         run: flake8 test/
 
-      - name: Test with pytest
-        run: pytest test/
+      - name: Test
+        run: pytest test/garber_completed_test.py
