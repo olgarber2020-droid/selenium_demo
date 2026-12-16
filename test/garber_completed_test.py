@@ -12,7 +12,14 @@ URL = "https://sky-todo-list.herokuapp.com/"
 
 def test_add_task():
     """Проверяем, что новая задача добавляется в список."""
-    driver = webdriver.Chrome()
+    from selenium.webdriver.chrome.options import Options  # добавьте вверху файла, к импортам
+
+options = Options()
+options.add_argument("--headless=new")
+options.add_argument("--no-sandbox")
+options.add_argument("--disable-dev-shm-usage")
+driver = webdriver.Chrome(options=options)
+
     wait = WebDriverWait(driver, 20)
     task_name = f"Задача Гарбер {int(time.time())}"
     try:
