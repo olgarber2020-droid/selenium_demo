@@ -20,9 +20,9 @@ options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
 driver = webdriver.Chrome(options=options)
 
-    wait = WebDriverWait(driver, 20)
-    task_name = f"Задача Гарбер {int(time.time())}"
-    try:
+wait = WebDriverWait(driver, 20)
+task_name = f"Задача Гарбер {int(time.time())}"
+try:
         driver.get(URL)
 
         field = wait.until(EC.presence_of_element_located(
@@ -35,5 +35,5 @@ driver = webdriver.Chrome(options=options)
             (By.XPATH, f"//*[contains(text(), '{task_name}')]")
         ))
         assert task.is_displayed(), "Добавленная задача не отобразилась"
-    finally:
+finally:
         driver.quit()
